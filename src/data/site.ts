@@ -37,23 +37,32 @@ export const NAV: NavItem[] = [
     href: "/membership",
     children: [
       { label: "Membership classes & benefits", href: "/membership" },
-      { label: "Register on the website", href: "/members/register" },
+      { label: "Apply in the member portal", href: "/members/register" },
       { label: "Member login", href: "/members/login" },
     ],
   },
   {
-    label: "News & Articles",
+    label: "News & Events",
     href: "/news",
     children: [
       { label: "News", href: "/news" },
       { label: "Articles", href: "/articles" },
       { label: "Notices", href: "/notices" },
+      { label: "Calendar of Events", href: "/calendar" },
     ],
   },
-  { label: "Conferences", href: "/conferences" },
   { label: "Resources", href: "/resources" },
-  { label: "History", href: "/about-us/history" },
-  { label: "About Us", href: "/about-us" },
+  { label: "Store", href: "/store" },
+  {
+    label: "About Us",
+    href: "/about-us",
+    children: [
+      { label: "About the Association", href: "/about-us" },
+      { label: "Vision, mission, goals & values", href: "/about-us#vision" },
+      { label: "History & past committees", href: "/about-us/history" },
+      { label: "Executive Committee", href: "/about-us/executive" },
+    ],
+  },
   { label: "Contact", href: "/contact-us" },
 ];
 
@@ -95,6 +104,50 @@ export const MEMBERSHIP_CLASSES: MemberClass[] = [
     name: "Student",
     eligibility:
       "Individuals currently undertaking undergraduate studies in any field and who are interested in the activities of the Association.",
+  },
+];
+
+/**
+ * Opportunities are posted by category and only reach the classes eligible for
+ * them, so the benefits text has to say who gets what (meeting, differentiation
+ * by class).
+ */
+export type ClassAccess = { name: string; who: string; access: string };
+
+export const CLASS_ACCESS: ClassAccess[] = [
+  {
+    name: "Student & Junior",
+    who: "Students in tertiary education, and graduates in their first two years of membership",
+    access: "Internships, student attachments and graduate job opportunities",
+  },
+  {
+    name: "Economist & Associate",
+    who: "Degree holders in economics or related fields, and professionals from other disciplines",
+    access: "Job opportunities and consulting engagements",
+  },
+  {
+    name: "Senior",
+    who: "Members with ten or more years at executive level",
+    access: "Board nominations, consulting engagements and senior job opportunities",
+  },
+];
+
+/** The route through the classes, as agreed for the portal's upgrade rules. */
+export const UPGRADE_PATH = [
+  {
+    from: "Student",
+    to: "Junior",
+    rule: "A student moves to Junior on graduation. A Junior may apply for Economist after one year and cannot remain a Junior beyond two years.",
+  },
+  {
+    from: "Economist",
+    to: "Senior",
+    rule: "An Economist becomes eligible for Senior at five or more years of professional experience. The Association recommends the upgrade; it is never forced.",
+  },
+  {
+    from: "Any class",
+    to: "The next class",
+    rule: "At renewal the portal shows whether you are eligible and what the next class unlocks. You choose whether to take it.",
   },
 ];
 

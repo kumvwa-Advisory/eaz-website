@@ -64,13 +64,13 @@ export function FormSuccess({
   resetLabel?: string;
 }) {
   return (
-    <div role="status" className="rounded-[2px] border-2 border-brand-bright bg-white p-6">
+    <div role="status" className="rounded-[2px] bg-white p-6 shadow-[0_2px_10px_rgba(0,0,0,0.08)] ring-1 ring-black/5">
       <span className="flex h-10 w-10 items-center justify-center bg-brand text-white">
         <svg viewBox="0 0 16 16" className="h-4 w-4" aria-hidden fill="none" stroke="currentColor" strokeWidth="1.8">
           <path d="M2.5 8.5l3.5 3.5 7.5-8" />
         </svg>
       </span>
-      <h3 className="mt-4 text-[22px] font-bold text-[#0f3d25]">{title}</h3>
+      <h3 className="mt-4 text-[22px] font-bold text-[#111827]">{title}</h3>
       <div className="mt-2 space-y-2 text-[16px] leading-relaxed text-[#4b4f58]">{children}</div>
       {onReset ? (
         <button

@@ -13,6 +13,7 @@ export type Post = {
   imageAlt?: string;
   attachment?: { label: string; meta: string; file: string };
   body: string[];
+  bodyHtml?: string;
 };
 
 export const SECTION: Record<PostType, { label: string; href: string }> = {

@@ -36,7 +36,7 @@ const SOCIAL = [
 ];
 
 const QUICK_LINKS = [
-  { label: "Become a Member", href: "/membership" },
+  { label: "Become a Member", href: "/members/register" },
   { label: "News & Articles", href: "/news" },
   { label: "Conferences", href: "/conferences" },
   { label: "Contact Us", href: "/contact-us" },
@@ -83,7 +83,7 @@ export function SiteFooter() {
   return (
     <footer className="bg-[#111111]">
       {/* Main footer body */}
-      <div className="container-page py-14 lg:py-16">
+      <div className="mx-auto w-full max-w-[1264px] px-5 py-14 md:px-8 lg:py-16">
         <div className="grid gap-12 lg:grid-cols-[2fr_1fr] lg:gap-20">
           {/* Left: logo + blurb + subscribe */}
           <div>
@@ -127,7 +127,7 @@ export function SiteFooter() {
 
       {/* Bottom bar */}
       <div className="border-t border-white/10">
-        <div className="container-page flex flex-wrap items-center justify-between gap-4 py-5">
+        <div className="mx-auto flex w-full max-w-[1264px] flex-wrap items-center justify-between gap-4 px-5 py-5 md:px-8">
           {/* Social icons */}
           <div className="flex items-center gap-4">
             {SOCIAL.map((s) => (

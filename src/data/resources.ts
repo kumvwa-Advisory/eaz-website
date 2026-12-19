@@ -93,3 +93,77 @@ export const RESOURCES: Resource[] = [
 export function resourcesByGroup(group: ResourceGroup): Resource[] {
   return RESOURCES.filter((resource) => resource.group === group);
 }
+
+/**
+ * The library proper: annual statements and publications filed by year, plus the
+ * podcast. 2027 is filed ahead of publication so members can see what is coming.
+ */
+export type AnnualItem = {
+  year: "2025" | "2026" | "2027";
+  title: string;
+  description: string;
+  meta: string;
+  file?: string;
+  status: "published" | "coming";
+};
+
+export const ANNUAL_STATEMENTS: AnnualItem[] = [
+  {
+    year: "2027",
+    title: "2027 Annual Statement and Programme of Work",
+    description:
+      "The Association's 2027 programme, budget and subscription schedule, tabled at the Annual General Meeting.",
+    meta: "To be published after the AGM",
+    status: "coming",
+  },
+  {
+    year: "2026",
+    title: "2026 Annual Statement",
+    description:
+      "Income and expenditure, membership numbers and the year's programme of work as approved by the Annual General Meeting.",
+    meta: "PDF",
+    file: "/documents/annual-statement-2026.pdf",
+    status: "published",
+  },
+  {
+    year: "2025",
+    title: "2025 Annual Statement",
+    description:
+      "The Association's audited accounts, membership report and record of activities for 2025.",
+    meta: "PDF",
+    file: "/documents/annual-statement-2025.pdf",
+    status: "published",
+  },
+];
+
+export type PodcastEpisode = {
+  title: string;
+  description: string;
+  duration: string;
+  href: string;
+};
+
+/** Podcast episodes are linked, not hosted: the recording stays with the platform. */
+export const PODCAST_EPISODES: PodcastEpisode[] = [
+  {
+    title: "Episode 12 — Reading the 2026 budget",
+    description:
+      "A conversation on the fiscal stance, revenue measures and what the budget means for households and firms.",
+    duration: "42 min",
+    href: "https://www.youtube.com/@EAZambia",
+  },
+  {
+    title: "Episode 11 — The cost of doing business",
+    description:
+      "Members discuss regulatory pressure, energy costs and access to finance for Zambian enterprises.",
+    duration: "38 min",
+    href: "https://www.youtube.com/@EAZambia",
+  },
+  {
+    title: "Episode 10 — Careers in economics",
+    description:
+      "Early-career economists on internships, attachments and the route from student to professional membership.",
+    duration: "46 min",
+    href: "https://www.youtube.com/@EAZambia",
+  },
+];

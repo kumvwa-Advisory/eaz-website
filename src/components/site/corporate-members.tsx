@@ -7,7 +7,7 @@ import { CORPORATE_MEMBERS } from "@/data/history";
 /** Corporate member roster, sitting directly beneath "Who We Work With". */
 export function CorporateMembers() {
   return (
-    <section id="corporate-members" className="relative scroll-mt-28 bg-white py-16 lg:py-20">
+    <section id="corporate-members" className="relative scroll-mt-28 bg-[#F6F8F6] py-16 lg:py-20">
       <div className="container-page">
         <SectionHeading
           center
@@ -30,7 +30,7 @@ export function CorporateMembers() {
                       className="h-auto max-h-12 w-auto max-w-[170px] object-contain"
                     />
                   ) : (
-                    <span className="text-[22px] font-black leading-tight text-[#0f3d25]">
+                    <span className="text-[22px] font-black leading-tight text-[#111827]">
                       {member.name}
                     </span>
                   )}
@@ -47,15 +47,15 @@ export function CorporateMembers() {
           ))}
 
           {/* Invite tile */}
-          <li className="flex h-full flex-col border-2 border-dashed border-brand-bright bg-brand-tint">
+          <li className="flex h-full flex-col bg-brand-tint shadow-[0_2px_10px_rgba(0,0,0,0.06)] ring-1 ring-black/5">
             <div className="flex flex-1 flex-col justify-center p-6">
               <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-brand">
                 Corporate class
               </p>
-              <p className="mt-2 text-[21px] font-bold leading-snug text-[#0f3d25]">
+              <p className="mt-2 text-[21px] font-bold leading-snug text-[#111827]">
                 Your organisation here
               </p>
-              <p className="mt-2 text-[16px] leading-[1.6] text-[#5c6b77]">
+              <p className="mt-2 text-[16px] leading-[1.6] text-[#4b5563]">
                 Corporate membership puts your institution in front of the country's economists.
               </p>
               <Link
@@ -69,7 +69,7 @@ export function CorporateMembers() {
         </ul>
 
         <div className="mt-10 flex justify-center">
-          <ArrowWedgeButton href="/membership">Become a corporate member</ArrowWedgeButton>
+          <ArrowWedgeButton href="/members/register">Become a corporate member</ArrowWedgeButton>
         </div>
       </div>
     </section>

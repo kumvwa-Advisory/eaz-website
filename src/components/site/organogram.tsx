@@ -1,24 +1,30 @@
-import type { Leader } from "@/data/history";
+import { levelOfRole, type Leader } from "@/data/history";
 
 /**
- * Leadership organogram: President at the apex, the Vice President below,
- * the three finance/secretarial officers beneath that, and the three committee
- * members at the base. Connector lines are plain hairlines so the chart stays
- * crisp at any width; below `lg` it collapses to an indented tree.
+ * Leadership organogram: each stored tier is one row, from the President at the
+ * apex down to the committee at the base. Connector lines are plain hairlines so
+ * the chart stays crisp at any width; below `lg` it collapses to an indented
+ * tree. The same component renders seats the Secretariat adds in the portal.
  */
 
 function Node({ leader, accent = false }: { leader: Leader; accent?: boolean }) {
   const pending = !leader.name;
   return (
     <div
-      className={`w-full max-w-[320px] overflow-hidden text-center shadow-[0_2px_10px_rgba(0,0,0,0.08)] ring-1 ring-black/5 ${
+      className={`w-full max-w-[300px] overflow-hidden text-center shadow-[0_2px_10px_rgba(0,0,0,0.08)] ring-1 ring-black/5 ${
         accent ? "bg-brand" : "bg-white"
       }`}
     >
-      <div
-        aria-hidden
-        className={accent ? "h-1.5 w-full bg-brand-bright" : "h-1.5 w-full bg-gradient-to-r from-brand to-brand-bright"}
-      />
+      {leader.photoUrl ? (
+        <div className={`w-full ${accent ? "bg-brand-dark/20" : "bg-brand-tint"}`}>
+          <img
+            src={leader.photoUrl}
+            alt={leader.name ?? leader.role}
+            loading="lazy"
+            className="aspect-[4/3] w-full object-cover"
+          />
+        </div>
+      ) : null}
       <div className="px-4 py-4">
         <p
           className={`text-[12px] font-bold uppercase tracking-[0.12em] ${
@@ -34,6 +40,11 @@ function Node({ leader, accent = false }: { leader: Leader; accent?: boolean }) 
         >
           {leader.name ?? "To be confirmed"}
         </p>
+        {leader.institution ? (
+          <p className={`mt-1 text-[13px] leading-snug ${accent ? "text-white/75" : "text-muted"}`}>
+            {leader.institution}
+          </p>
+        ) : null}
       </div>
     </div>
   );
@@ -64,14 +75,25 @@ function Tier({ children }: { children: React.ReactNode[] }) {
   );
 }
 
+type TierGroup = { level: number; leaders: Leader[] };
+
+function groupByLevel(leaders: Leader[]): TierGroup[] {
+  const groups = new Map<number, Leader[]>();
+
+  for (const leader of leaders) {
+    const level = leader.level ?? levelOfRole(leader.role);
+    const group = groups.get(level);
+    if (group) group.push(leader);
+    else groups.set(level, [leader]);
+  }
+
+  return [...groups.entries()]
+    .sort(([a], [b]) => a - b)
+    .map(([level, members]) => ({ level, leaders: members }));
+}
+
 export function Organogram({ leaders, label }: { leaders: Leader[]; label: string }) {
-  const find = (role: string) => leaders.find((leader) => leader.role === role);
-  const president = find("President");
-  const vice = find("Vice President");
-  const officers = ["Treasurer", "Deputy Treasurer", "Deputy National Secretary"]
-    .map(find)
-    .filter((leader): leader is Leader => Boolean(leader));
-  const committee = leaders.filter((leader) => leader.role === "Committee Member");
+  const tiers = groupByLevel(leaders);
 
   return (
     <figure className="mt-10">
@@ -81,67 +103,57 @@ export function Organogram({ leaders, label }: { leaders: Leader[]; label: strin
 
       {/* Desktop tree */}
       <div className="hidden lg:block">
-        {president ? (
-          <div className="flex justify-center">
-            <Node leader={president} accent />
-          </div>
-        ) : null}
-        {vice ? (
-          <>
-            <div className="flex justify-center">
-              <Stub />
+        {tiers.map((tier, index) => {
+          const single = tier.leaders.length === 1;
+          const accent = tier.level === 0;
+
+          return (
+            <div key={tier.level}>
+              {index > 0 ? (
+                <div className="flex justify-center">
+                  <Stub />
+                </div>
+              ) : null}
+              {single ? (
+                <div className="flex justify-center">
+                  <Node leader={tier.leaders[0]} accent={accent} />
+                </div>
+              ) : (
+                <Tier>
+                  {tier.leaders.map((leader, memberIndex) => (
+                    <Node
+                      key={`${leader.role}-${memberIndex}`}
+                      leader={leader}
+                      accent={accent}
+                    />
+                  ))}
+                </Tier>
+              )}
             </div>
-            <div className="flex justify-center">
-              <Node leader={vice} />
-            </div>
-          </>
-        ) : null}
-        {officers.length ? (
-          <>
-            <div className="flex justify-center">
-              <Stub />
-            </div>
-            <Tier>
-              {officers.map((leader) => (
-                <Node key={leader.role} leader={leader} />
-              ))}
-            </Tier>
-          </>
-        ) : null}
-        {committee.length ? (
-          <>
-            <div className="flex justify-center">
-              <Stub />
-            </div>
-            <Tier>
-              {committee.map((leader, index) => (
-                <Node key={`${leader.role}-${index}`} leader={leader} />
-              ))}
-            </Tier>
-          </>
-        ) : null}
+          );
+        })}
       </div>
 
       {/* Mobile / tablet: indented tree */}
       <div className="lg:hidden">
-        {president ? <Node leader={president} accent /> : null}
-        <div className="ml-4 border-l-2 border-brand/20 pl-5">
-          {vice ? <div className="pt-5"><Node leader={vice} /></div> : null}
-          {officers.length ? (
-            <div className="ml-4 border-l-2 border-brand/20 pl-5 pt-5 space-y-4">
-              {officers.map((leader) => (
-                <Node key={leader.role} leader={leader} />
-              ))}
-            </div>
-          ) : null}
-          {committee.length ? (
-            <div className="ml-4 border-l-2 border-brand/20 pl-5 space-y-4 pt-5">
-              {committee.map((leader, index) => (
-                <Node key={`${leader.role}-${index}`} leader={leader} />
-              ))}
-            </div>
-          ) : null}
-        </div>
+        {tiers.map((tier, index) => (
+          <div
+            key={tier.level}
+            className={
+              index === 0
+                ? "space-y-4"
+                : "ml-4 space-y-4 border-l-2 border-brand/20 pl-5 pt-5"
+            }
+          >
+            {tier.leaders.map((leader, memberIndex) => (
+              <Node
+                key={`${leader.role}-${memberIndex}`}
+                leader={leader}
+                accent={tier.level === 0}
+              />
+            ))}
+          </div>
+        ))}
       </div>
     </figure>
   );

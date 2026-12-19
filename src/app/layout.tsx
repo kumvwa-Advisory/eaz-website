@@ -1,13 +1,21 @@
 import type { Metadata } from "next";
-import { Roboto } from "next/font/google";
+import { Roboto, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 
+// The variable font covers every weight the site uses; pinning static weights
+// makes next/font fail when the Google stylesheet is served as a variable face.
 const roboto = Roboto({
   subsets: ["latin"],
-  weight: ["400", "500", "700"],
   variable: "--font-roboto",
+  display: "swap",
+});
+
+// Editorial serif for headings; body copy stays in Roboto.
+const headingFont = Source_Serif_4({
+  subsets: ["latin"],
+  variable: "--font-heading",
   display: "swap",
 });
 
@@ -41,8 +49,8 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-ZM" className={roboto.variable}>
-      <body className="flex min-h-screen flex-col bg-white antialiased">
+    <html lang="en-ZM" className={`${roboto.variable} ${headingFont.variable}`}>
+      <body className="flex min-h-screen flex-col bg-[#F6F8F6] antialiased">
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-brand focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
@@ -50,7 +58,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <SiteHeader />
-        <main id="main" className="flex-1 pt-[121px]">
+        <main id="main" className="flex-1 pt-[77px] lg:pt-[139px]">
           {children}
         </main>
         <SiteFooter />

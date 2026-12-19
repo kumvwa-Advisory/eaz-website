@@ -56,12 +56,12 @@ export default function ConferencesPage() {
                         <span className="bg-brand px-2 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-white">
                           {event.status}
                         </span>
-                        <span className="tabular text-[14px] font-medium text-[#5c6b77]">{event.date}</span>
+                        <span className="tabular text-[14px] font-medium text-[#4b5563]">{event.date}</span>
                       </div>
                       <h3 className="mt-4 text-[21px] font-bold leading-snug text-ink">
                         {event.title}
                       </h3>
-                      <p className="mt-2.5 text-[16px] leading-[1.65] text-[#5c6b77]">
+                      <p className="mt-2.5 text-[16px] leading-[1.65] text-[#4b5563]">
                         {event.summary}
                       </p>
 
@@ -73,7 +73,7 @@ export default function ConferencesPage() {
                           { dt: "Contact phone", dd: event.contactPhone, tabular: true },
                         ].map((field) => (
                           <div key={field.dt}>
-                            <dt className="text-[12px] font-bold uppercase tracking-[0.1em] text-[#5c6b77]">{field.dt}</dt>
+                            <dt className="text-[12px] font-bold uppercase tracking-[0.1em] text-[#4b5563]">{field.dt}</dt>
                             <dd className={`mt-0.5 text-[16px] font-medium text-ink ${field.tabular ? "tabular" : ""}`}>{field.dd}</dd>
                           </div>
                         ))}
@@ -98,7 +98,7 @@ export default function ConferencesPage() {
             {/* General meetings */}
             <div className="mt-14">
               <SectionHeading title="General Meetings" />
-              <p className="max-w-2xl text-[16px] leading-[1.75] text-[#5c6b77]">
+              <p className="max-w-2xl text-[16px] leading-[1.75] text-[#4b5563]">
                 The Annual General Meeting and any Extra-Ordinary General Meeting are convened by
                 notice to members. The notices for 2026 are published in full, together with the
                 nomination documents, in the notices section.
@@ -129,7 +129,7 @@ export default function ConferencesPage() {
             <div className={CARD}>
               <div className="p-6">
                 <CardHeading eyebrow="Virtual sessions" title="Brown Bag Discussions" />
-                <p className="mt-4 text-[16px] leading-[1.65] text-[#5c6b77]">
+                <p className="mt-4 text-[16px] leading-[1.65] text-[#4b5563]">
                   The Association convenes regular brown bag meetings, held virtually, on national
                   economic questions. Reports from past sessions are published as articles.
                 </p>
@@ -144,7 +144,7 @@ export default function ConferencesPage() {
             <div className={CARD}>
               <div className="p-6">
                 <CardHeading eyebrow="Press" title="Media" />
-                <p className="mt-4 text-[16px] leading-[1.65] text-[#5c6b77]">
+                <p className="mt-4 text-[16px] leading-[1.65] text-[#4b5563]">
                   Media representatives wishing to cover a conference should write to the Secretariat
                   in advance for accreditation.
                 </p>

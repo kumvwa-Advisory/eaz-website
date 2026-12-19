@@ -48,6 +48,13 @@ export function PostsPage({
           {/* ── Main posts list ── */}
           <div>
             <SectionHeading title={title} />
+            {posts.length === 0 ? (
+              <div className={`${CARD} mt-10 p-6 sm:p-8`}>
+                <p className="text-[17px] leading-[1.7] text-[#4b5563]">
+                  No {title.toLowerCase()} have been published yet. Please check again later.
+                </p>
+              </div>
+            ) : (
             <ul className="mt-10 flex flex-col gap-6">
               {posts.map((post) => (
                 <li key={post.slug}>
@@ -78,7 +85,7 @@ export function PostsPage({
                         </span>
                         <time
                           dateTime={post.dateISO}
-                          className="tabular text-[14px] font-medium text-[#5c6b77]"
+                          className="tabular text-[14px] font-medium text-[#4b5563]"
                         >
                           {post.date}
                         </time>
@@ -86,7 +93,7 @@ export function PostsPage({
                       <h2 className="mt-2.5 text-[20px] font-bold leading-snug text-ink transition-colors group-hover:text-brand">
                         {post.title}
                       </h2>
-                      <p className="mt-2 line-clamp-2 text-[16px] leading-[1.6] text-[#5c6b77]">
+                      <p className="mt-2 line-clamp-2 text-[16px] leading-[1.6] text-[#4b5563]">
                         {post.excerpt}
                       </p>
                       <span className="mt-3 inline-flex items-center gap-1.5 text-[15px] font-bold text-brand">
@@ -97,6 +104,7 @@ export function PostsPage({
                 </li>
               ))}
             </ul>
+            )}
           </div>
 
           {/* ── Sidebar ── */}
@@ -145,7 +153,7 @@ export function PostsPage({
                         <p className="mt-2.5 text-[16px] font-bold leading-snug text-ink transition-colors group-hover:text-brand">
                           {event.title}
                         </p>
-                        <p className="mt-0.5 text-[14px] text-[#5c6b77]">{event.venue}</p>
+                        <p className="mt-0.5 text-[14px] text-[#4b5563]">{event.venue}</p>
                       </Link>
                     </li>
                   ))}
@@ -158,7 +166,7 @@ export function PostsPage({
             <div className={CARD}>
               <div className="p-6">
                 <CardHeading eyebrow="Members" title="Contribute" />
-                <p className="mt-4 text-[16px] leading-[1.65] text-[#5c6b77]">
+                <p className="mt-4 text-[16px] leading-[1.65] text-[#4b5563]">
                   Members may submit analysis for publication under their own name. Articles represent
                   the views of the author and not those of the Association.
                 </p>

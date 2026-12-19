@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-import { PostRoute } from "@/components/site/post-detail";
+import { notFound } from "next/navigation";
+import { PostDetail } from "@/components/site/post-detail";
 import { byType, postBySlug } from "@/data/content";
+import { getPublishedPost } from "@/lib/eaz-api";
 
 type Params = { slug: string };
 
@@ -14,12 +16,17 @@ export async function generateMetadata({
   params: Promise<Params>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const post = postBySlug(slug);
+  const live = await getPublishedPost("notice", slug);
+  const post = live.post ?? (live.reachable ? null : postBySlug(slug));
   if (!post) return { title: "Notice not found" };
   return { title: post.title, description: post.excerpt };
 }
 
 export default async function NoticeItemPage({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
-  return <PostRoute type="notice" slug={slug} />;
+  const live = await getPublishedPost("notice", slug);
+  const post = live.post ?? (live.reachable ? null : postBySlug(slug));
+  if (!post || post.type !== "notice") notFound();
+
+  return <PostDetail post={post} />;
 }

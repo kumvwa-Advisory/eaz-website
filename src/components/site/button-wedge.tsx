@@ -1,8 +1,8 @@
 import Link from "next/link";
 
 /**
- * ASCM-style wedge CTA button: solid brand-green label with a bright-green
- * angled "play flag" tail carrying the arrow glyph.
+ * Primary call-to-action button: solid brand green with a subtle white divider
+ * and an arrow on the right. The arrow shifts slightly on hover.
  */
 export function ArrowWedgeButton({
   href,
@@ -16,19 +16,18 @@ export function ArrowWedgeButton({
   return (
     <Link
       href={href}
-      className={`group inline-flex w-fit items-stretch overflow-hidden shadow-[0_2px_8px_rgba(0,0,0,0.12)] ${className}`}
+      className={`group inline-flex w-fit items-stretch bg-brand text-white shadow-[0_2px_10px_rgba(0,0,0,0.14)] transition-all duration-200 hover:bg-brand-dark hover:shadow-[0_4px_16px_rgba(0,0,0,0.18)] ${className}`}
     >
-      <span className="flex items-center bg-brand px-6 py-3.5 text-[16px] font-bold text-white transition-colors group-hover:bg-brand-dark">
+      <span className="flex items-center px-6 py-3 text-[15px] font-semibold tracking-[0.01em]">
         {children}
       </span>
       <span
         aria-hidden
-        className="relative flex w-[72px] items-center justify-center bg-brand-bright transition-colors group-hover:bg-brand"
-        style={{ clipPath: "polygon(32% 0, 100% 0, 100% 100%, 0 100%)" }}
+        className="flex w-11 items-center justify-center border-l border-white/25"
       >
         <svg
           viewBox="0 0 12 14"
-          className="h-3.5 w-3 translate-x-0.5 text-brand-dark"
+          className="h-3.5 w-3 transition-transform duration-200 group-hover:translate-x-0.5"
           fill="currentColor"
         >
           <path d="M2 1l9 6-9 6z" />

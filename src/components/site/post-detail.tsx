@@ -8,7 +8,8 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
 /** Paragraphs beginning "• " are list items; a short unpunctuated line begins a block. */
-function ArticleBody({ body }: { body: string[] }) {
+function ArticleBody({ body, bodyHtml }: { body: string[]; bodyHtml?: string }) {
+  if (bodyHtml) return <div dangerouslySetInnerHTML={{ __html: bodyHtml }} />;
   const blocks: ReactNode[] = [];
   let list: string[] = [];
 
@@ -34,7 +35,7 @@ function ArticleBody({ body }: { body: string[] }) {
     const nextIsList = body[index + 1]?.startsWith("• ");
     if (nextIsList && line.length < 70 && !line.endsWith(".")) {
       blocks.push(
-        <h2 key={`h-${index}`} className="mt-9 text-[23px] font-bold leading-snug text-[#0f3d25]">
+        <h2 key={`h-${index}`} className="mt-9 text-[23px] font-bold leading-snug text-[#111827]">
           {line}
         </h2>
       );
@@ -91,17 +92,17 @@ export function PostDetail({ post }: { post: Post }) {
               <span className="bg-brand px-2 py-0.5 text-[12px] font-bold uppercase tracking-[0.1em] text-white">
                 {section.label}
               </span>
-              <time dateTime={post.dateISO} className="tabular text-[15px] text-[#5c6b77]">
+              <time dateTime={post.dateISO} className="tabular text-[15px] text-[#4b5563]">
                 {post.date}
               </time>
               <span aria-hidden className="text-[#d9d9d9]">|</span>
-              <span className="text-[15px] text-[#5c6b77]">By {post.author}</span>
+              <span className="text-[15px] text-[#4b5563]">By {post.author}</span>
             </div>
 
             <p className="mt-7 max-w-2xl text-[19px] font-medium leading-[1.65] text-ink">{post.excerpt}</p>
 
             <div className="prose-column mt-6 max-w-2xl text-[17px] leading-[1.8] text-[#4b4f58]">
-              <ArticleBody body={post.body} />
+              <ArticleBody body={post.body} bodyHtml={post.bodyHtml} />
             </div>
 
             <p className="mt-9 border-t border-[#e8ebe8] pt-5 text-[15px] leading-relaxed text-[#4b4f58]">
@@ -134,26 +135,19 @@ export function PostDetail({ post }: { post: Post }) {
                 <a
                   href={post.attachment.file}
                   download
-                  className="group inline-flex shrink-0 items-stretch overflow-hidden shadow-[0_2px_8px_rgba(0,0,0,0.12)]"
+                  className="inline-flex shrink-0 items-center gap-2 bg-brand px-5 py-3 text-[15px] font-semibold text-white shadow-[0_2px_10px_rgba(0,0,0,0.14)] transition-colors hover:bg-brand-dark"
                 >
-                  <span className="flex items-center bg-brand px-5 py-3 text-[15px] font-bold text-white transition-colors group-hover:bg-brand-dark">
-                    <svg
-                      viewBox="0 0 16 16"
-                      className="mr-2 h-3.5 w-3.5"
-                      aria-hidden
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.6"
-                    >
-                      <path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10" />
-                    </svg>
-                    Download PDF
-                  </span>
-                  <span
+                  <svg
+                    viewBox="0 0 16 16"
+                    className="h-3.5 w-3.5"
                     aria-hidden
-                    className="relative flex w-[44px] items-center justify-center bg-brand-bright transition-colors group-hover:bg-brand"
-                    style={{ clipPath: "polygon(32% 0, 100% 0, 100% 100%, 0 100%)" }}
-                  />
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                  >
+                    <path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10" />
+                  </svg>
+                  Download PDF
                 </a>
               </div>
             ) : null}
@@ -181,7 +175,7 @@ export function PostDetail({ post }: { post: Post }) {
           <aside className="space-y-8 lg:border-l lg:border-[#e8ebe8] lg:pl-10">
             {/* Related */}
             <div>
-              <h2 className="border-b-2 border-brand-bright pb-2.5 text-[14px] font-bold uppercase tracking-[0.12em] text-[#0f3d25]">
+              <h2 className="border-b-2 border-brand-bright pb-2.5 text-[14px] font-bold uppercase tracking-[0.12em] text-[#111827]">
                 Related
               </h2>
               <ul className="divide-y divide-[#ececec]">
@@ -204,11 +198,11 @@ export function PostDetail({ post }: { post: Post }) {
             </div>
 
             {/* Secretariat */}
-            <div className="rounded-[2px] border-2 border-brand-bright bg-white p-5">
-              <h2 className="text-[14px] font-bold uppercase tracking-[0.12em] text-[#0f3d25]">
+            <div className="rounded-[2px] bg-white p-5 shadow-[0_2px_10px_rgba(0,0,0,0.08)] ring-1 ring-black/5">
+              <h2 className="text-[14px] font-bold uppercase tracking-[0.12em] text-[#111827]">
                 Secretariat
               </h2>
-              <p className="mt-2 text-[15px] leading-relaxed text-[#5c6b77]">
+              <p className="mt-2 text-[15px] leading-relaxed text-[#4b5563]">
                 Enquiries about this item should be directed to the office.
               </p>
               <p className="mt-2 text-[15px] leading-relaxed">
@@ -225,8 +219,8 @@ export function PostDetail({ post }: { post: Post }) {
             <div className={CARD}>
               <div className="p-5">
                 <CardHeading eyebrow="Members" title="Members’ area" />
-                <p className="mt-3 text-[15px] leading-relaxed text-[#5c6b77]">
-                  Register on the website to apply for membership and access member content.
+                <p className="mt-3 text-[15px] leading-relaxed text-[#4b5563]">
+                  Create an account to apply for membership and access member content.
                 </p>
                 <Link
                   href="/members/login"

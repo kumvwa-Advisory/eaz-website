@@ -73,7 +73,7 @@ export default function ContactPage() {
             <div className={CARD}>
               <div className="p-6">
                 <CardHeading eyebrow="Location" title="Secretariat" />
-                <address className="mt-4 space-y-1 not-italic text-[16px] text-[#5c6b77]">
+                <address className="mt-4 space-y-1 not-italic text-[16px] text-[#4b5563]">
                   <p className="font-bold text-ink">{ORG.name}</p>
                   {ORG.address.map((line) => (
                     <span key={line} className="block">{line}</span>
@@ -96,7 +96,7 @@ export default function ContactPage() {
                     <a
                       key={phone}
                       href={`tel:${phone.replace(/[^+\d]/g, "")}`}
-                      className="tabular block text-[#5c6b77] hover:text-brand"
+                      className="tabular block text-[#4b5563] hover:text-brand"
                     >
                       {phone}
                     </a>
@@ -117,7 +117,7 @@ export default function ContactPage() {
                     { label: "General information", email: ORG.infoEmail },
                   ].map((item) => (
                     <li key={item.email}>
-                      <span className="block text-[12px] font-bold uppercase tracking-[0.1em] text-[#5c6b77]">
+                      <span className="block text-[12px] font-bold uppercase tracking-[0.1em] text-[#4b5563]">
                         {item.label}
                       </span>
                       <a
@@ -134,17 +134,17 @@ export default function ContactPage() {
             </div>
 
             {/* Membership callout */}
-            <div className="rounded-[2px] border-2 border-brand-bright bg-white p-6">
-              <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-[#0f3d25]">Membership</p>
+            <div className="rounded-[2px] bg-white p-6 shadow-[0_2px_10px_rgba(0,0,0,0.08)] ring-1 ring-black/5">
+              <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-[#111827]">Membership</p>
               <p className="mt-2 text-[19px] font-bold text-ink">Apply for membership</p>
-              <p className="mt-2 text-[16px] leading-[1.6] text-[#5c6b77]">
-                Register on the website before applying for membership. Applications made through
-                the website reach the Membership desk directly.
+              <p className="mt-2 text-[16px] leading-[1.6] text-[#4b5563]">
+                Create an account before applying for membership. Applications made online reach
+                the Membership desk directly.
               </p>
               <div className="mt-5 space-y-3">
-                <ArrowWedgeButton href="/members/register">Register on the website</ArrowWedgeButton>
-                <Link href="/membership#apply"
-                  className="block border border-[#0f3d25] px-6 py-3 text-center text-[16px] font-bold text-[#0f3d25] transition-colors hover:bg-[#0f3d25] hover:text-white">
+                <ArrowWedgeButton href="/members/register">Apply in the member portal</ArrowWedgeButton>
+                <Link href="/members/register"
+                  className="block border border-[#111827] px-6 py-3 text-center text-[16px] font-bold text-[#111827] transition-colors hover:bg-[#111827] hover:text-white">
                   Membership application
                 </Link>
               </div>

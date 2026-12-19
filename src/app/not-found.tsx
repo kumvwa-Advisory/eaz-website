@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowWedgeButton } from "@/components/site/button-wedge";
+import { HeadingRule } from "@/components/site/section-heading";
 
 const LINKS = [
   { label: "About us", href: "/about-us" },
@@ -115,11 +116,11 @@ export default function NotFound() {
 
         <div className="order-1 lg:order-2">
           <p className="text-[14px] font-bold uppercase tracking-[0.14em] text-brand">Error 404</p>
-          <h1 className="mt-3 text-[36px] font-bold leading-[1.15] text-[#0f3d25] lg:text-[46px]">
+          <h1 className="mt-3 text-[36px] font-bold leading-[1.15] text-[#111827] lg:text-[46px]">
             This page has left the ledger
           </h1>
-          <div className="mt-5 h-[3px] w-56 bg-gradient-to-r from-brand to-brand-bright" />
-          <p className="mt-5 max-w-lg text-[18px] leading-[1.8] text-[#5c6b77]">
+          <HeadingRule light={false} className="mt-5" />
+          <p className="mt-5 max-w-lg text-[18px] leading-[1.8] text-[#4b5563]">
             The address may have changed, or the page has been retired. Head back to the homepage,
             or pick up one of the sections below.
           </p>
@@ -128,7 +129,7 @@ export default function NotFound() {
             <ArrowWedgeButton href="/">Back to home</ArrowWedgeButton>
             <Link
               href="/contact-us"
-              className="border border-[#0f3d25] px-6 py-3.5 text-[16px] font-bold text-[#0f3d25] transition-colors hover:bg-[#0f3d25] hover:text-white"
+              className="border border-[#111827] px-6 py-3.5 text-[16px] font-bold text-[#111827] transition-colors hover:bg-[#111827] hover:text-white"
             >
               Contact us
             </Link>
@@ -139,7 +140,7 @@ export default function NotFound() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="inline-flex items-center border border-brand-bright px-4 py-2 text-[15px] font-bold text-[#0f3d25] transition-colors hover:bg-brand hover:border-brand hover:text-white"
+                  className="inline-flex items-center border border-brand-bright px-4 py-2 text-[15px] font-bold text-[#111827] transition-colors hover:bg-brand hover:border-brand hover:text-white"
                 >
                   {link.label}
                 </Link>

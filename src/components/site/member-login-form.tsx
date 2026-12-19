@@ -166,7 +166,7 @@ export function MemberLoginForm() {
       <p className="border-t border-[#eaeaea] pt-4 text-center text-[14px] text-[#6c757d]">
         Not yet registered?{" "}
         <Link href="/members/register" className="font-semibold text-brand hover:underline">
-          Create a website account
+          Create an account
         </Link>
       </p>
     </form>

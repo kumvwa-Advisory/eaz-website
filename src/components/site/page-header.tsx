@@ -12,7 +12,7 @@ export function PageHeader({
   meta?: string;
 }) {
   return (
-    <section className="border-b border-rule bg-white">
+    <section className="border-b border-rule bg-[#F6F8F6]">
       <div className="container-page py-10 lg:py-14">
 
         {/* Breadcrumb */}
@@ -36,19 +36,15 @@ export function PageHeader({
 
         {/* Title block */}
         <div className="mt-6 flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
-          <div className="flex gap-5">
-            {/* Left accent bar */}
-            <div className="mt-1 w-1 shrink-0 self-stretch bg-brand" aria-hidden />
-            <div>
-              <h1 className="rise text-[36px] font-bold leading-[1.15] text-[#0f3d25] sm:text-[46px]">
-                {title}
-              </h1>
-              {lead ? (
-                <p className="rise-late mt-4 max-w-2xl text-[18px] leading-[1.7] text-[#5c6b77]">
-                  {lead}
-                </p>
-              ) : null}
-            </div>
+          <div>
+            <h1 className="rise text-[36px] font-bold leading-[1.15] text-[#111827] sm:text-[46px]">
+              {title}
+            </h1>
+            {lead ? (
+              <p className="rise-late mt-4 max-w-2xl text-[18px] leading-[1.7] text-[#4b5563]">
+                {lead}
+              </p>
+            ) : null}
           </div>
 
         </div>

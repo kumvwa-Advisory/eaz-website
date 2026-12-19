@@ -9,6 +9,11 @@
 export type Leader = {
   role: string;
   name?: string;
+  /** Public portrait uploaded from the portal, if one has been set. */
+  photoUrl?: string;
+  institution?: string;
+  /** Organogram tier: 0 apex, 1 second row, 2 officers, 3 committee. */
+  level?: number;
 };
 
 export type Term = {
@@ -20,6 +25,15 @@ export type Term = {
   leaders: Leader[];
   accomplishments: string[];
 };
+
+/** Fallback tier for seats created before tiers were stored, or in seed data. */
+export function levelOfRole(role: string): number {
+  const value = role.toLowerCase();
+  if (value.includes("vice")) return 1;
+  if (value.includes("president")) return 0;
+  if (value.includes("treasurer") || value.includes("secretary")) return 2;
+  return 3;
+}
 
 const SEATS = [
   "President",
@@ -38,11 +52,14 @@ function team(
   committee: (string | undefined)[] = [],
 ): Leader[] {
   let committeeIndex = 0;
-  return SEATS.map((role) =>
-    role === "Committee Member"
-      ? { role, name: committee[committeeIndex++] }
-      : { role, name: officers[role] },
-  );
+  return SEATS.map((role) => ({
+    role,
+    name:
+      role === "Committee Member"
+        ? committee[committeeIndex++]
+        : officers[role],
+    level: levelOfRole(role),
+  }));
 }
 
 export const TERMS: Term[] = [
@@ -90,4 +107,8 @@ export const CORPORATE_MEMBERS: CorporateMember[] = [
   { name: "Zambia Development Agency", sector: "Investment promotion", logo: "/partners/zda.png" },
   { name: "Zanaco", sector: "Commercial banking", logo: "/partners/zanaco.png" },
   { name: "Solar Panda", sector: "Renewable energy", logo: "/partners/solorpanda.png" },
+  { name: "Blueberry Travel", sector: "Travel management", logo: "/partners/blueberry.png" },
+  { name: "Gabro International Limited", sector: "Trading", logo: "/partners/gabro.png" },
+  { name: "Greenfield Commodities Limited", sector: "Agriculture", logo: "/partners/greenfield.jpeg" },
+  { name: "Kumvwa Advisory", sector: "Advisory services", logo: "/partners/kumvwa.png" },
 ];

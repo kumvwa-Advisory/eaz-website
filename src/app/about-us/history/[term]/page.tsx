@@ -5,17 +5,26 @@ import { ArrowWedgeButton } from "@/components/site/button-wedge";
 import { Organogram } from "@/components/site/organogram";
 import { PageHeader } from "@/components/site/page-header";
 import { SectionHeading } from "@/components/site/section-heading";
-import { TERMS, termBySlug } from "@/data/history";
+import { TERMS, termBySlug, type Term } from "@/data/history";
+import { getPublishedLeadershipTerm, getPublishedLeadershipTerms } from "@/lib/eaz-api";
 
 type Params = { term: string };
 
-export function generateStaticParams(): Params[] {
-  return TERMS.map((term) => ({ term: term.slug }));
+/** Live terms come from the portal; the file in `data/history.ts` is the offline seed. */
+async function loadTerm(slug: string): Promise<Term | undefined> {
+  const result = await getPublishedLeadershipTerm(slug);
+  if (result.term) return result.term;
+  // A reachable API with no match means the term was deleted or unpublished.
+  return result.reachable ? undefined : termBySlug(slug);
+}
+
+async function loadTerms(): Promise<Term[]> {
+  return (await getPublishedLeadershipTerms()) ?? TERMS;
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { term: slug } = await params;
-  const term = termBySlug(slug);
+  const term = await loadTerm(slug);
   if (!term) return { title: "Term not found" };
   return {
     title: `EAZ Leadership ${term.label}`,
@@ -25,12 +34,13 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 
 export default async function TermPage({ params }: { params: Promise<Params> }) {
   const { term: slug } = await params;
-  const term = termBySlug(slug);
+  const term = await loadTerm(slug);
   if (!term) notFound();
 
-  const index = TERMS.findIndex((item) => item.slug === term.slug);
-  const previous = index > 0 ? TERMS[index - 1] : undefined;
-  const next = index < TERMS.length - 1 ? TERMS[index + 1] : undefined;
+  const terms = await loadTerms();
+  const index = terms.findIndex((item) => item.slug === term.slug);
+  const previous = index > 0 ? terms[index - 1] : undefined;
+  const next = index >= 0 && index < terms.length - 1 ? terms[index + 1] : undefined;
 
   return (
     <>
@@ -44,7 +54,7 @@ export default async function TermPage({ params }: { params: Promise<Params> }) 
       />
 
       {/* ── Organogram ── */}
-      <section className="bg-white py-16 lg:py-20">
+      <section className="bg-[#F6F8F6] py-16 lg:py-20">
         <div className="container-page">
           <SectionHeading
             eyebrow={term.status === "Current" ? "Current term" : `${term.status} term`}
@@ -85,7 +95,7 @@ export default async function TermPage({ params }: { params: Promise<Params> }) 
               ))}
             </ol>
           ) : (
-            <div className="mt-10 max-w-[760px] border-2 border-brand-bright bg-white p-8">
+            <div className="mt-10 max-w-[760px] bg-white p-8 shadow-[0_2px_10px_rgba(0,0,0,0.08)] ring-1 ring-black/5">
               <div className="flex items-start gap-5">
                 <svg
                   viewBox="0 0 24 24"
@@ -108,7 +118,7 @@ export default async function TermPage({ params }: { params: Promise<Params> }) 
                   <p className="mt-2 text-[21px] font-bold leading-snug text-ink">
                     The record for this term is being compiled
                   </p>
-                  <p className="mt-3 text-[17px] leading-[1.75] text-[#5c6b77]">
+                  <p className="mt-3 text-[17px] leading-[1.75] text-[#4b5563]">
                     The Secretariat is assembling the {term.label} achievements. They will be
                     published here in full once confirmed, alongside the leadership team shown above.
                   </p>
@@ -120,7 +130,7 @@ export default async function TermPage({ params }: { params: Promise<Params> }) 
       </section>
 
       {/* ── Term navigation ── */}
-      <section className="border-t border-[#e8ebe8] bg-white py-12">
+      <section className="border-t border-[#e8ebe8] bg-[#F6F8F6] py-12">
         <div className="container-page flex flex-wrap items-center justify-between gap-6">
           <div className="flex flex-wrap gap-x-8 gap-y-3">
             {previous ? (
