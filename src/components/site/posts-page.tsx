@@ -1,6 +1,6 @@
 import { PageHeader } from "@/components/site/page-header";
 import { CARD, CardHeading, GREEN_BAR, SectionHeading } from "@/components/site/section-heading";
-import type { Post, PostType } from "@/data/content";
+import { SECTION, type Post, type PostType } from "@/data/content";
 import { EVENTS } from "@/data/content";
 import { ORG } from "@/data/site";
 import Image from "next/image";
@@ -10,6 +10,9 @@ const TYPE_LABEL: Record<PostType, string> = {
   news: "News",
   article: "Article",
   notice: "Notice",
+  conference: "Conference",
+  store: "Store",
+  service: "Service",
 };
 
 const NAV_LINKS = [
@@ -17,6 +20,8 @@ const NAV_LINKS = [
   { label: "Articles", href: "/articles" },
   { label: "Notices", href: "/notices" },
   { label: "Conferences", href: "/conferences" },
+  { label: "Services", href: "/services" },
+  { label: "Store", href: "/store" },
 ];
 
 export function PostsPage({
@@ -30,7 +35,7 @@ export function PostsPage({
   posts: Post[];
   fixedType: PostType;
 }) {
-  const section = { news: "/news", article: "/articles", notice: "/notices" }[fixedType];
+  const section = SECTION[fixedType].href;
 
   return (
     <>
@@ -60,22 +65,20 @@ export function PostsPage({
                 <li key={post.slug}>
                   <Link
                     href={`${section}/${post.slug}`}
-                    className={`${CARD} group flex gap-5 p-5 transition duration-300 hover:shadow-[0_10px_28px_-12px_rgba(0,0,0,0.2)] sm:p-6`}
+                    className={`${CARD} group flex flex-col gap-5 p-5 transition duration-300 hover:shadow-[0_10px_28px_-12px_rgba(0,0,0,0.2)] sm:flex-row sm:p-6`}
                   >
                     {/* Image */}
-                    <div className="relative hidden h-[140px] w-[210px] shrink-0 overflow-hidden bg-brand-soft sm:block">
-                      {post.image ? (
+                    {post.image ? (
+                      <div className="relative aspect-[16/9] w-full shrink-0 overflow-hidden bg-brand-soft sm:aspect-auto sm:h-[140px] sm:w-[210px]">
                         <Image
                           src={post.image}
                           alt={post.imageAlt ?? ""}
                           fill
-                          sizes="210px"
+                          sizes="(max-width: 640px) 100vw, 210px"
                           className="object-cover transition-transform duration-500 group-hover:scale-105"
                         />
-                      ) : (
-                        <div className="h-full bg-brand-soft" />
-                      )}
-                    </div>
+                      </div>
+                    ) : null}
 
                     {/* Body */}
                     <div className="min-w-0">

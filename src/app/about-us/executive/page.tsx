@@ -11,7 +11,11 @@ export const metadata: Metadata = {
     "The National Executive Committee currently in office at the Economics Association of Zambia.",
 };
 
-const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api").replace(/\/+$/, "");
+const API_URL = (
+  process.env.NEXT_PUBLIC_EAZ_API_URL ??
+  process.env.NEXT_PUBLIC_API_URL ??
+  "http://localhost:4000/api"
+).replace(/\/+$/, "");
 
 type Position = {
   id: string;

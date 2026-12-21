@@ -1,4 +1,4 @@
-export type PostType = "news" | "article" | "notice";
+export type PostType = "news" | "article" | "notice" | "conference" | "store" | "service";
 
 export type Post = {
   slug: string;
@@ -20,6 +20,9 @@ export const SECTION: Record<PostType, { label: string; href: string }> = {
   news: { label: "News", href: "/news" },
   article: { label: "Articles", href: "/articles" },
   notice: { label: "Notices", href: "/notices" },
+  conference: { label: "Conferences", href: "/conferences" },
+  store: { label: "Store", href: "/store" },
+  service: { label: "Services", href: "/services" },
 };
 
 export const postHref = (post: Pick<Post, "type" | "slug">) =>

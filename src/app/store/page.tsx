@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { PageHeader } from "@/components/site/page-header";
 import { CARD, GREEN_BAR, SectionHeading } from "@/components/site/section-heading";
+import { getPublishedPosts } from "@/lib/eaz-api";
 
 export const metadata: Metadata = {
   title: "Store",
@@ -17,7 +18,9 @@ const PLANNED = [
   "Digital publications and past summit papers",
 ];
 
-export default function StorePage() {
+export default async function StorePage() {
+  const live = (await getPublishedPosts("store")) ?? [];
+
   return (
     <>
       <PageHeader
@@ -25,6 +28,51 @@ export default function StorePage() {
         parents={[{ label: "Resources", href: "/resources" }]}
         lead="EAZ regalia, clothing and publications will be available to buy online. The store is being prepared."
       />
+
+      {live.length > 0 ? (
+        <section className="bg-white py-14 lg:py-20">
+          <div className="container-page">
+            <SectionHeading
+              eyebrow="Available now"
+              title="In the store"
+              note="Published from the Secretariat's website desk."
+            />
+            <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {live.map((post) => (
+                <li key={post.slug} className={`${CARD} flex flex-col overflow-hidden`}>
+                  <Link href={`/store/${post.slug}`} className="group flex flex-1 flex-col">
+                    {post.image ? (
+                      <Image
+                        src={post.image}
+                        alt={post.imageAlt ?? ""}
+                        width={640}
+                        height={360}
+                        sizes="(max-width: 640px) 100vw, 33vw"
+                        className="aspect-[16/9] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    ) : null}
+                    <div className="flex flex-1 flex-col p-6">
+                      <span className="text-[12px] font-bold uppercase tracking-[0.1em] text-brand">
+                        Store
+                      </span>
+                      <h3 className="mt-2 text-[19px] font-bold leading-snug text-ink transition-colors group-hover:text-brand">
+                        {post.title}
+                      </h3>
+                      <p className="mt-2 flex-1 text-[15.5px] leading-[1.65] text-[#4b5563]">
+                        {post.excerpt}
+                      </p>
+                      <span className="mt-4 inline-flex items-center gap-1.5 text-[15px] font-bold text-brand">
+                        View details <span aria-hidden>→</span>
+                      </span>
+                    </div>
+                  </Link>
+                  <div className={GREEN_BAR} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
 
       <section className="bg-[#F6F8F6] py-14 lg:py-20">
         <div className="container-page grid gap-12 lg:grid-cols-2 lg:items-center">

@@ -1,6 +1,7 @@
 import { PageHeader } from "@/components/site/page-header";
 import { CARD, CardHeading, GREEN_BAR, SectionHeading } from "@/components/site/section-heading";
 import { EVENTS } from "@/data/content";
+import { getPublishedPosts } from "@/lib/eaz-api";
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -29,7 +30,9 @@ const AGM_NOTICES = [
   },
 ];
 
-export default function ConferencesPage() {
+export default async function ConferencesPage() {
+  const live = (await getPublishedPosts("conference")) ?? [];
+
   return (
     <>
       <PageHeader
@@ -45,6 +48,50 @@ export default function ConferencesPage() {
 
           <div>
             <SectionHeading title="Conferences & Summits" />
+
+            {/* Published from the portal's Website content desk */}
+            {live.length > 0 ? (
+              <ul className="mb-10 flex flex-col gap-6">
+                {live.map((post) => (
+                  <li key={post.slug} className={`${CARD} group overflow-hidden`}>
+                    <Link href={`/conferences/${post.slug}`} className="flex flex-col sm:flex-row">
+                      {post.image ? (
+                        <Image
+                          src={post.image}
+                          alt={post.imageAlt ?? ""}
+                          width={520}
+                          height={320}
+                          sizes="(max-width: 640px) 100vw, 260px"
+                          className="h-52 w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:h-auto sm:min-h-[200px] sm:w-[260px] sm:shrink-0"
+                        />
+                      ) : null}
+                      <div className="p-6 sm:p-8">
+                        <div className="flex flex-wrap items-center gap-3">
+                          <span className="bg-brand px-2 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-white">
+                            Conference
+                          </span>
+                          <time
+                            dateTime={post.dateISO}
+                            className="tabular text-[14px] font-medium text-[#4b5563]"
+                          >
+                            {post.date}
+                          </time>
+                        </div>
+                        <h3 className="mt-3 text-[21px] font-bold leading-snug text-ink transition-colors group-hover:text-brand">
+                          {post.title}
+                        </h3>
+                        <p className="mt-2.5 text-[16px] leading-[1.65] text-[#4b5563]">
+                          {post.excerpt}
+                        </p>
+                        <span className="mt-3 inline-flex items-center gap-1.5 text-[15px] font-bold text-brand">
+                          Read more <span aria-hidden>→</span>
+                        </span>
+                      </div>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
 
             {/* Event cards */}
             <ul className="flex flex-col gap-8">

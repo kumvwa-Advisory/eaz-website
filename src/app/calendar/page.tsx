@@ -9,7 +9,11 @@ export const metadata: Metadata = {
     "EAZ events for this month and next: summits, policy dialogues, workshops, the AGM and the gala.",
 };
 
-const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api").replace(/\/+$/, "");
+const API_URL = (
+  process.env.NEXT_PUBLIC_EAZ_API_URL ??
+  process.env.NEXT_PUBLIC_API_URL ??
+  "http://localhost:4000/api"
+).replace(/\/+$/, "");
 
 type Event = {
   id: string;

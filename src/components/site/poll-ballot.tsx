@@ -2,7 +2,11 @@
 
 import { useEffect, useState } from "react";
 
-const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api").replace(/\/+$/, "");
+const API_URL = (
+  process.env.NEXT_PUBLIC_EAZ_API_URL ??
+  process.env.NEXT_PUBLIC_API_URL ??
+  "http://localhost:4000/api"
+).replace(/\/+$/, "");
 
 type Option = { id: string; label: string; votes?: number };
 

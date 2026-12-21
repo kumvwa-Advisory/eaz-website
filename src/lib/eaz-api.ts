@@ -19,6 +19,8 @@ type ContentEntry = {
   title: string;
   summary: string | null;
   body?: string;
+  imageFileId?: string | null;
+  imageUrl?: string | null;
   author: string | null;
   publishedAt: string | null;
   createdAt: string;
@@ -29,6 +31,9 @@ const KIND_OF: Record<PostType, string> = {
   news: "news",
   article: "article",
   notice: "notice",
+  conference: "conference",
+  store: "store",
+  service: "service",
 };
 
 const formatDate = (value: string): string => {
@@ -60,8 +65,19 @@ function sanitizeRichHtml(value: string | undefined): string | undefined {
     .replace(/<(?!\/?(?:p|br|h2|h3|h4|ul|ol|li|blockquote|strong|b|em|i|u|a)\b)[^>]*>/gi, "");
 }
 
+/** Turn a portal file path (relative to the API origin) into a browser URL. */
+const publicFile = (path: string | null | undefined): string | undefined => {
+  if (!path) return undefined;
+  if (/^https?:\/\//.test(path)) return path;
+  return `${EAZ_API_URL}${path}`;
+};
+
+const entryImage = (entry: ContentEntry): string | undefined =>
+  publicFile(entry.imageUrl ?? (entry.imageFileId ? `/files/public/${entry.imageFileId}` : null));
+
 function toPost(entry: ContentEntry, type: PostType): Post {
   const published = entry.publishedAt ?? entry.createdAt;
+  const image = entryImage(entry);
 
   return {
     slug: entry.slug,
@@ -72,7 +88,7 @@ function toPost(entry: ContentEntry, type: PostType): Post {
     excerpt: excerptOf(entry),
     author: entry.author ?? "EAZ Secretariat",
     role: "Economics Association of Zambia",
-    // Published entries carry no uploadable image yet; the card shows the brand block.
+    ...(image ? { image, imageAlt: entry.title } : {}),
     body: paragraphs(entry.body),
     bodyHtml: sanitizeRichHtml(entry.body),
   };
@@ -113,7 +129,11 @@ export async function getPublishedPosts(type: PostType, limit = 50): Promise<Pos
  * The History narrative. The Secretariat writes it in the portal's website desk;
  * until they do, the page keeps its built-in copy.
  */
-export async function getPublishedHistory(): Promise<{ title: string; body: string[] } | null> {
+export async function getPublishedHistory(): Promise<{
+  title: string;
+  body: string[];
+  image?: string;
+} | null> {
   const list = await request<{ items: Array<{ slug: string }> }>(
     "/content?kind=history&limit=1",
   );
@@ -125,7 +145,39 @@ export async function getPublishedHistory(): Promise<{ title: string; body: stri
   const body = paragraphs(entry?.body);
   if (!entry || body.length === 0) return null;
 
-  return { title: entry.title, body };
+  return { title: entry.title, body, image: entryImage(entry) };
+}
+
+/**
+ * A standing page written in the portal's website desk, served at /<slug>.
+ * Only entries of kind "page" are resolved; other routes keep their own pages.
+ */
+export type PublishedPage = {
+  slug: string;
+  title: string;
+  summary: string;
+  image?: string;
+  bodyHtml?: string;
+};
+
+export async function getPublishedPage(
+  slug: string,
+): Promise<{ reachable: boolean; page: PublishedPage | null }> {
+  const result = await requestState<ContentEntry>(`/content/${encodeURIComponent(slug)}`);
+  if (!result.reachable) return { reachable: false, page: null };
+  const entry = result.data;
+  if (!entry || entry.kind !== "page") return { reachable: true, page: null };
+
+  return {
+    reachable: true,
+    page: {
+      slug: entry.slug,
+      title: entry.title,
+      summary: entry.summary?.trim() ?? "",
+      image: entryImage(entry),
+      bodyHtml: sanitizeRichHtml(entry.body),
+    },
+  };
 }
 
 /* ── Leadership ─────────────────────────────────────────────────────────── */
@@ -170,11 +222,7 @@ const plainText = (html: string | null): string =>
     .replace(/\s+/g, " ")
     .trim();
 
-const publicPhoto = (path: string | null): string | undefined => {
-  if (!path) return undefined;
-  if (/^https?:\/\//.test(path)) return path;
-  return `${EAZ_API_URL}${path}`;
-};
+const publicPhoto = publicFile;
 
 function toTerm(term: LiveTerm): Term {
   const positions = [...(term.positions ?? [])].sort((a, b) => {

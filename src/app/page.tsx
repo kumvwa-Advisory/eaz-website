@@ -125,8 +125,8 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ── Our Partners — centred logo grid ── */}
-      <section className="waves-bg relative isolate overflow-hidden py-16 lg:py-24">
+      {/* ── Our Partners — borderless moving logo carousel ── */}
+      <section className="waves-bg relative isolate overflow-hidden py-16 lg:py-20">
         {/* Faint, well-spaced repeated EAZ watermark */}
         <div aria-hidden className="eaz-mark pointer-events-none absolute inset-0 z-0" />
 
@@ -135,29 +135,36 @@ export default async function HomePage() {
             Our Partners
           </h2>
           <HeadingRule center />
+        </div>
 
-          <ul className="mx-auto mt-12 grid max-w-[1120px] grid-cols-2 items-center justify-items-center gap-x-8 gap-y-12 sm:grid-cols-3 lg:mt-16 lg:grid-cols-4 lg:gap-x-12 lg:gap-y-14">
-            {PARTNERS.map((p) => (
-              <li key={p.name} className="flex h-[104px] w-full items-center justify-center">
+        <div className="marquee-wrap relative mt-12 lg:mt-16" aria-label="Our Partners">
+          <div className="marquee-track items-center">
+            {[...PARTNERS, ...PARTNERS].map((p, i) => (
+              <div
+                key={`${p.abbr}-${i}`}
+                className="mx-8 flex h-[104px] w-[210px] shrink-0 items-center justify-center lg:mx-10"
+                aria-hidden={i >= PARTNERS.length ? true : undefined}
+              >
                 {p.logo ? (
                   <Image
                     src={p.logo}
                     alt={p.name}
-                    width={220}
-                    height={96}
-                    className="h-auto max-h-[88px] w-auto max-w-[190px] object-contain mix-blend-multiply"
+                    width={190}
+                    height={76}
+                    className="h-auto max-h-[88px] w-[170px] object-contain mix-blend-multiply"
                   />
                 ) : (
                   <span
-                    className="text-[26px] font-black tracking-tight lg:text-[30px]"
+                    className="text-[30px] font-black tracking-tight lg:text-[34px]"
                     style={{ color: p.color ?? "#111827" }}
                   >
                     {p.abbr}
                   </span>
                 )}
-              </li>
+                <span className="sr-only">{p.name}</span>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
       </section>
 

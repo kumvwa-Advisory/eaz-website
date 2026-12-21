@@ -28,6 +28,9 @@ const KIND_LABEL: Record<PostType, string> = {
   news: "News",
   article: "Article",
   notice: "Notice",
+  conference: "Conference",
+  store: "Store",
+  service: "Service",
 };
 
 const STATIC_PAGES: { title: string; href: string; kind: string; text: string }[] = [
@@ -180,10 +183,13 @@ async function postsFor(type: PostType): Promise<Post[]> {
 }
 
 async function buildResults(terms: string[]): Promise<SearchResult[]> {
-  const [news, articles, notices, journal] = await Promise.all([
+  const [news, articles, notices, conferences, store, services, journal] = await Promise.all([
     postsFor("news"),
     postsFor("article"),
     postsFor("notice"),
+    postsFor("conference"),
+    postsFor("store"),
+    postsFor("service"),
     getPublishedJournal(50),
   ]);
 
@@ -193,8 +199,8 @@ async function buildResults(terms: string[]): Promise<SearchResult[]> {
     results.push({ ...result, score: scoreOf(result.title, terms) });
   };
 
-  // News, articles and notices (live content, with seeded fallback).
-  for (const post of [...news, ...articles, ...notices]) {
+  // News, articles, notices and the other content sections (live, with seeded fallback).
+  for (const post of [...news, ...articles, ...notices, ...conferences, ...store, ...services]) {
     add(
       {
         title: post.title,

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { HistorySection } from "@/components/site/history-section";
 import { PageHeader } from "@/components/site/page-header";
 import { ArrowWedgeButton } from "@/components/site/button-wedge";
@@ -29,6 +30,17 @@ export default async function HistoryPage() {
         <div className="container-page grid gap-12 lg:grid-cols-[1fr_320px] lg:gap-16">
           <div>
             <SectionHeading title={story ? story.title : "How the Association began"} />
+            {story?.image ? (
+              <div className="relative mt-6 aspect-[3/2] w-full overflow-hidden bg-paper">
+                <Image
+                  src={story.image}
+                  alt={story.title}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 760px"
+                  className="object-cover"
+                />
+              </div>
+            ) : null}
             <div className="mt-6 space-y-5 text-[17px] leading-[1.85] text-[#4b5563]">
               {story ? (
                 story.body.map((paragraph, index) => <p key={index}>{paragraph}</p>)
